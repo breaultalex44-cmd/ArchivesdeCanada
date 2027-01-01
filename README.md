@@ -1,25 +1,28 @@
 # Archives de Canada 🇨🇦
 
-[![Version](https://img.shields.io/badge/version-5.0-8b2626.svg?style=flat-square)](https://github.com)
+[![Version](https://img.shields.io/badge/version-5.0-23698f.svg?style=flat-square)](https://github.com/breaultalex44-cmd/ArchivesdeCanada)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Build Status](https://img.shields.io/badge/status-active-success.svg?style=flat-square)](https://github.com)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
+[![Status](https://img.shields.io/badge/status-active-success.svg?style=flat-square)](https://github.com/breaultalex44-cmd/ArchivesdeCanada)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](#-contributing)
 
 > **National Directory of Global Journalism & Media // Répertoire national du journalisme et des médias mondiaux**
 
-**Archives de Canada** is a lightweight, zero-dependency, web-based intelligence matrix and bilingual media directory. Built with a refined archival aesthetic, it preserves public access to verified Canadian and international news outlets while providing a universal interactive execution workspace via **World Direct Hub v5**.
+**Archives de Canada** is a lightweight, multilingual web directory of Canadian and international news outlets. It pairs a searchable media directory with **World Direct Hub v5**, a workspace for opening news links inside the app.
 
 ---
 
-## 📸 Key Features & Capabilities
+## ✨ Key Features
 
-- 🇨🇦 **Bilingual Core (EN / FR):** Instant toggle between English and French interface localizations.
-- 📰 **Curated Media Directory:** Comprehensive index of top Canadian, North American, European, African, Asian, and Oceanian news organizations.
-- ⚡ **World Direct Hub v5:** Built-in interactive iframe execution canvas to launch, inspect, and read live news articles directly within the app.
-- ⭐️ **Local Storage Favourites & Sync:** Bookmark essential outlets with instant local storage persistence, complete with JSON export/import capabilities.
-- 🌙 **Archival Light & Dark Modes:** Carefully crafted typography utilizing Google Fonts (*Cinzel*, *Newsreader*, *Inter*) with dynamic theme switching.
-- 📱 **Fully Responsive Layout:** Optimized for mobile viewports, tablets, and desktop workstations via Tailwind CSS.
-- 🔒 **Privacy First:** Zero tracking, zero telemetry, and zero backend required. All preferences stay entirely on the user's local device.
+- 📰 **Curated media directory:** 39 news organizations from Canada, the United States, Europe, North and South America, Africa, Asia, Oceania, and international networks.
+- 🌐 **Nine interface languages:** English, French (Québec), French (France), Spanish, Italian, German, Chinese, Japanese, and Russian. French (Québec) is the default. Outlet descriptions appear in their original English or French.
+- ⚡ **World Direct Hub v5:** Load news links in a built-in viewer, with quick-launch buttons and a history of your last eight links.
+- ⭐ **Favourites:** Star outlets, and move your list between devices with JSON export and import.
+- ❄️ **Winter theme:** Frosty blues, a snowy mountain banner, and light snowfall that turns off for visitors who prefer reduced motion.
+- 🌙 **Light and dark modes:** Light by default, with a winter-night dark mode. Your choice is remembered.
+- 📱 **Responsive layout:** Designed for phones, tablets, and desktops.
+- 🔒 **No accounts, analytics, or backend:** Favourites, link history, language, and theme are saved only in your browser.
+
+> **Privacy note:** Fonts and icons load from Google Fonts and cdnjs, and World Direct loads pages from the news sites themselves, starting with CBC News. Those services have their own privacy policies.
 
 ---
 
@@ -27,113 +30,111 @@
 
 | Component | Technology |
 | :--- | :--- |
-| **Markup & Layout** | HTML5 / Tailwind CSS (CDN) |
+| **Markup** | HTML5 |
+| **Styling** | Plain CSS with custom properties (no framework) |
+| **Logic** | Vanilla JavaScript (no build step) |
 | **Typography** | Google Fonts (*Cinzel*, *Newsreader*, *Inter*) |
-| **Iconography** | FontAwesome 6.4.0 (Free CDN) |
-| **Scripting & Logic** | Pure Vanilla JavaScript (ES6+) |
-| **Data Storage** | Native `localStorage` API |
-
----
-
-## 🚀 Quick Start
-
-Because **Archives de Canada** is engineered as a standalone single-file web application, no build tools or package managers (NPM/Yarn) are strictly required.
-
-### Method 1: Local Launch
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/archives-de-canada.git
-   ```
-2. Navigate into the directory:
-   ```bash
-   cd archives-de-canada
-   ```
-3. Open `index.html` in any modern web browser:
-   ```bash
-   # On macOS
-   open index.html
-
-   # On Windows
-   start index.html
-
-   # On Linux
-   xdg-open index.html
-   ```
-
-### Method 2: Local HTTP Server (Optional)
-
-For the best experience when working with frame execution and browser security headers:
-```bash
-# Using Python 3
-python -m http.server 8000
-
-# Using Node npx
-npx serve .
-```
-Then navigate to `http://localhost:8000` in your web browser.
+| **Icons** | Font Awesome 6.4.0 Free (cdnjs) |
+| **Storage** | Browser `localStorage` |
 
 ---
 
 ## 📁 Repository Structure
 
 ```
-archives-de-canada/
-├── index.html         # Complete single-file application bundle
-├── README.md          # Project documentation
-└── LICENSE            # Open-source license (MIT)
+ArchivesdeCanada/
+├── index.html    # Page structure
+├── styles.css    # Winter theme, layout, and dark mode
+├── script.js     # Translations, outlet list, and app logic
+├── README.md     # Project documentation
+└── LICENSE       # Open-source license (MIT)
 ```
+
+---
+
+## 🚀 Quick Start
+
+There is nothing to install or build. Keep `index.html`, `styles.css`, and `script.js` in the same folder.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/breaultalex44-cmd/ArchivesdeCanada.git
+   cd ArchivesdeCanada
+   ```
+2. Open `index.html` in any modern web browser.
+
+To run it from a local server instead:
+
+```bash
+# Python 3
+python -m http.server 8000
+```
+
+Then go to `http://localhost:8000`.
 
 ---
 
 ## 📖 Usage Guide
 
-### 1. Searching & Filtering Outlets
-* **Search Bar:** Query by outlet name, country, region, or broadcast language.
-* **Region Pills:** Quickly filter outlets by region (`Canada`, `United States`, `Europe`, `Africa`, `Asia`, `Oceania`, `International`).
-* **Favourites Filter:** Toggle the star icon or choose the `Favourites` filter to isolate bookmarked news sources.
+### Searching and filtering
 
-### 2. Executing News via World Direct Hub
-1. Scroll down to the **World Direct Hub** section.
-2. Enter any news article URL or select one of the **Global Outlets Quick Launch** preset buttons.
-3. Click **Execute News** (`⚡`) to load the target link inside the interactive frame.
-4. If a target domain enforces strict `X-Frame-Options` or `Content-Security-Policy` header restrictions, click **Open Direct** to view the article in a clean tab.
+- **Search bar:** Search by outlet name, country, region, or description.
+- **Region buttons:** Show outlets from one region at a time.
+- **Favourites button:** Show only the outlets you have starred.
 
-### 3. Exporting & Importing Favourites
-1. Open the **Favourites Drawer** from the top navbar.
-2. Click **Export** to generate a local `.json` file (`archives_de_canada_favourites.json`).
-3. Click **Import** on any secondary device to restore your starred news directories instantly.
+### Opening news in World Direct
+
+1. Go to the **World Direct Hub** section, or select ⚡ on any outlet card.
+2. Enter a news article URL, or choose a **Global Outlets Quick Launch** button.
+3. Select **Execute News** to load the link in the viewer.
+4. If the page stays blank or shows an error, select **Open Direct** to open it in a new tab. Many news sites block being displayed inside other pages.
+
+### Exporting and importing favourites
+
+1. Open **Favourites** from the header.
+2. Select **Export** to download `archives_de_canada_favourites.json`.
+3. On another device, select **Import** and choose that file. Imported outlets are added to any you have already starred.
 
 ---
 
-## ⚙️ Configuration & Customization
+## ⚙️ Customization
 
-To add additional news outlets to the directory, update the `mediaOutlets` array inside the `<script>` block in `index.html`:
+### Add a news outlet
+
+Add an entry to the `mediaOutlets` array in `script.js`:
 
 ```javascript
 {
-    id: "your-outlet-id",
+    id: "your-outlet-id",          // Must be unique
     name: "Outlet Name",
-    region: "Canada", // Region classification
+    region: "Canada",              // Must match a name in the REGIONS list
     country: "Canada",
     language: "EN",
-    description: "Brief summary of the news outlet focus.",
+    description: "Brief summary of the news outlet's focus.",
     url: "https://example.com/news",
     iconClass: "fa-solid fa-newspaper"
 }
 ```
 
+### Change the colours
+
+Edit the variables at the top of `styles.css`. Light mode is under `:root` and dark mode is under `.dark`.
+
+### Edit a translation
+
+Interface text for each language is in the `i18n` object in `script.js`. Region names are in `regionTranslations`.
+
 ---
 
 ## 🤝 Contributing
 
-Contributions, issue reports, and media directory submissions are welcome!
+Contributions, issue reports, and outlet suggestions are welcome!
 
-1. Fork the Project.
-2. Create your Feature Branch (`git checkout -b feature/NewMediaOutlet`).
-3. Commit your Changes (`git commit -m 'Add new regional media source'`).
-4. Push to the Branch (`git push origin feature/NewMediaOutlet`).
-5. Open a Pull Request.
+1. Fork the project.
+2. Create a feature branch (`git checkout -b feature/NewMediaOutlet`).
+3. Commit your changes (`git commit -m 'Add new regional media source'`).
+4. Push to the branch (`git push origin feature/NewMediaOutlet`).
+5. Open a pull request.
 
 ---
 
@@ -146,3 +147,4 @@ Distributed under the **MIT License**. See `LICENSE` for more information.
 <p align="center">
   <i>Archives de Canada • Preserving bilingual press access and open global journalism.</i>
 </p>
+
