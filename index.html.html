@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5fafd">
+  <title>Archives de Canada | Global Intelligence &amp; World News Wire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top">
+        <span class="mark"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>
+        <span>
+          <strong>Archives de Canada</strong>
+          <small data-i18n="mottoText">National Directory of Global Journalism &amp; Media</small>
+        </span>
+      </a>
+
+      <div class="actions">
+        <button class="tool" data-open="favouritesDrawer" aria-label="Favourites">
+          <i class="fa-solid fa-star star" aria-hidden="true"></i>
+          <span class="wide" data-i18n="favourites">Favourites</span>
+          <span class="count" id="favouriteBadge">0</span>
+        </button>
+        <button class="tool" data-open="settingsDrawer" aria-label="Settings">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+        </button>
+        <button class="tool theme-tool" data-theme-toggle aria-label="Toggle light or dark">
+          <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+        </button>
+        <div class="lang">
+          <button class="tool" id="langButton" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <span id="langDisplay">EN</span>
+          </button>
+          <div class="lang-menu" id="langMenu" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero: snowy ridges under a winter sky -->
+  <section class="hero" id="top">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path class="r1" d="M0 190 130 120 220 158 360 62 470 132 560 98 700 176 830 88 930 140 1060 40 1180 128 1290 84 1440 168V320H0Z"/>
+      <path class="r2" d="M0 236 150 176 290 222 430 150 600 226 760 172 900 224 1040 148 1200 220 1330 170 1440 210V320H0Z"/>
+      <path class="r3" d="M0 282C180 232 340 236 540 268S900 300 1090 262 1340 238 1440 256V321H0Z"/>
+    </svg>
+    <div class="wrap hero-in">
+      <p class="badge" data-i18n="heroBadge">Official Bilingual Press Repository</p>
+      <h1 data-i18n="heroTitle">Preserving Access to Verified Canadian &amp; Global News Outlets.</h1>
+      <p class="lead" data-i18n="heroDesc"></p>
+      <div class="hero-links">
+        <a class="btn" href="#directory"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="btnBrowseDir">Explore Directory</span></a>
+        <a class="btn ghost" href="#world-direct"><i class="fa-solid fa-satellite" aria-hidden="true"></i><span data-i18n="btnWorldDirect">World Direct Hub</span></a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+
+    <!-- Directory -->
+    <section id="directory">
+      <div class="head">
+        <div>
+          <h2 data-i18n="dirHeading">Global Media Directory</h2>
+          <p data-i18n="dirSubheading">Categorized by region, country, and official broadcast language.</p>
+        </div>
+        <p class="totals">
+          <span><span data-i18n="totalSources">Total Outlets:</span> <b id="totalCount">0</b></span>
+          <span><span data-i18n="favouritesCount">Favourites:</span> <b id="favouriteCount">0</b></span>
+        </p>
+      </div>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+        <button id="clearSearch" aria-label="Clear search" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="regions" id="regions"></div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="empty" id="emptyState" hidden>
+        <i class="fa-regular fa-snowflake" aria-hidden="true"></i>
+        <h3 data-i18n="noResultsTitle">No News Outlets Found</h3>
+        <p data-i18n="noResultsDesc"></p>
+        <button class="btn" id="resetFilters" data-i18n="resetFilters">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- World Direct -->
+    <section id="world-direct">
+      <div class="head">
+        <div>
+          <h2 data-i18n="wdHeading">Universal Link &amp; News Execution Hub</h2>
+          <p data-i18n="wdSubheading"></p>
+        </div>
+      </div>
+
+      <div class="hub">
+        <div class="panel controls">
+          <form id="wdForm" novalidate>
+            <label for="wdUrl" data-i18n="wdURLLabel">Target Article / Web URL</label>
+            <input type="url" id="wdUrl" placeholder="https://www.cbc.ca/news/world...">
+            <button class="btn" type="submit"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span data-i18n="wdExecuteBtn">Execute</span></button>
+          </form>
+
+          <div>
+            <h3 data-i18n="wdPresetsLabel">Global Outlets Quick Launch</h3>
+            <div class="presets" id="wdPresets"></div>
+          </div>
+
+          <div>
+            <div class="split">
+              <h3 data-i18n="wdHistoryLabel">Recent Executions</h3>
+              <button class="text-btn" id="wdClear" data-i18n="wdClearHistory">Clear</button>
+            </div>
+            <div class="history" id="wdHistory"></div>
+          </div>
+        </div>
+
+        <div class="panel viewer">
+          <div class="viewer-bar">
+            <span id="wdCurrent" data-i18n="wdStatusReady">Ready for Execution</span>
+            <a class="btn small" id="wdExternal" href="#" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="wdOpenDirect">Open Direct</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+          <p class="hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span data-i18n="wdFrameHint"></span></p>
+          <iframe id="wdFrame" title="World Direct" src="about:blank" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <div>
+          <strong>Archives de Canada</strong>
+          <p data-i18n="mottoText"></p>
+        </div>
+        <p data-i18n="footerStorageNotice"></p>
+      </div>
+      <p class="legal">&copy; Archives de Canada. All rights reserved. Supporting press freedom &amp; bilingual news access globally.</p>
+    </div>
+  </footer>
+
+  <!-- Favourites drawer -->
+  <aside class="drawer" id="favouritesDrawer" aria-labelledby="favTitle" inert>
+    <div class="drawer-head">
+      <h2 id="favTitle" data-i18n="favourites">Favourites</h2>
+      <button class="tool" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="drawer-body" id="favouritesList"></div>
+    <div class="drawer-foot">
+      <button class="btn ghost" id="exportFavourites"><i class="fa-solid fa-download" aria-hidden="true"></i><span data-i18n="export">Export</span></button>
+      <label class="btn ghost"><i class="fa-solid fa-upload" aria-hidden="true"></i><span data-i18n="import">Import</span><input type="file" id="importFavourites" accept=".json"></label>
+    </div>
+  </aside>
+
+  <!-- Settings drawer -->
+  <aside class="drawer" id="settingsDrawer" aria-labelledby="setTitle" inert>
+    <div class="drawer-head">
+      <h2 id="setTitle" data-i18n="settingsTitle">Application Settings</h2>
+      <button class="tool" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="drawer-body">
+      <h3 data-i18n="settingsAppearance">Appearance &amp; Theme</h3>
+      <div class="setting">
+        <span data-i18n="settingsThemeMode">Theme Mode</span>
+        <button class="btn small" data-theme-toggle data-i18n="settingsToggleTheme">Toggle Light/Dark</button>
+      </div>
+    </div>
+    <p class="drawer-foot version">Archives System Version 5.0</p>
+  </aside>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
